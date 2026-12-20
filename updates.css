@@ -43,13 +43,13 @@
 .direct-contacts { margin-top:40px; display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px; }
 .direct-contacts p { width:100%; font-size:18px; color:var(--dim); }
 .direct-contacts > a[href^="tel:"] { font-size:clamp(24px,2.5vw,34px); }
-.photo-dialog { width:min(1140px,96vw); max-height:94svh; padding:24px; color:var(--bone); background:var(--void); border:1px solid var(--line); border-radius:10px; }
+.photo-dialog { width:100vw; max-width:100%; height:100dvh; max-height:100dvh; padding:0; margin:auto; overflow:hidden; background:var(--void); color:var(--bone); border:0; }
 .photo-dialog::backdrop { background:#000e; }
 .photo-dialog-top { display:flex; align-items:center; justify-content:space-between; gap:20px; }
 .photo-dialog-top h2 { font:400 clamp(24px,3vw,36px)/1.15 'Cormorant Garamond',Georgia,serif; }
 .photo-description { margin-top:12px; color:var(--dim); font-size:17px; }
 .photo-dialog figure { margin:20px 0 0; }
-.photo-dialog figure img { margin:auto; max-height:59svh; width:100%; object-fit:contain; }
+.photo-dialog figure img { margin:auto; height:100%;max-height:none; width:100%; object-fit:contain; }
 .photo-dialog figcaption { margin:12px 0; font-size:16px; color:var(--dim); }
 .photo-controls { display:flex; justify-content:space-between; align-items:center; gap:16px; }
 @media(min-width:861px) and (max-width:1250px) { .bar { gap:16px; } .bar nav { gap:16px; } .bar > .btn { padding:12px 16px; } .sound { display:none!important; } }
@@ -60,7 +60,7 @@
  .spaces-grid { grid-template-columns:1fr; gap:20px; } .space-card > img, .space-card:first-child > img { height:240px; } .zone-schematic { height:230px; } .space-copy { padding:20px; } .space-title { font-size:28px; } .space-title > span { font-size:19px; }
  .event-story { grid-template-columns:minmax(0,1fr); margin-top:40px; padding-top:30px; } .event-copy h3 br { display:none; } .event-copy p { margin:16px 0; }
  .gallery-grid { grid-template-columns:1fr; gap:16px; } .gallery-grid > button, .gallery-grid > button:nth-child(-n+2) { grid-column:auto; }
- .direct-contacts > a[href^="tel:"] { width:100%; } .photo-dialog { padding:16px; } .photo-dialog .btn { padding:10px 14px; } .photo-dialog figure img { max-height:49svh; }
+ .direct-contacts > a[href^="tel:"] { width:100%; } .photo-dialog .btn { padding:10px 14px; }
 }
 .gallery-filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
 .gallery-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -89,7 +89,7 @@
 html.lenis { scroll-behavior:auto !important; }
 @media(max-width:560px) { .bar > .btn { height:44px; font-size:13px; } }
 /* Gallery navigation stays beside the image at its vertical midpoint. */
-.photo-dialog .photo-stage{position:relative;padding:0 56px;min-height:88px;display:flex;align-items:center;justify-content:center}
+.photo-dialog .photo-stage{position:relative;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
 .photo-dialog .photo-stage>img{min-width:0}
 .photo-dialog .photo-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:48px;height:48px;padding:8px;border:0;border-radius:0;background:transparent;color:var(--bone);cursor:pointer}
 .photo-dialog .photo-arrow-prev{left:0}
@@ -98,7 +98,7 @@ html.lenis { scroll-behavior:auto !important; }
 .photo-dialog .photo-arrow:hover{background:#ffffff12}
 .photo-dialog .photo-arrow:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .photo-dialog .photo-controls{justify-content:center;min-height:32px}
-@media(max-width:600px){.photo-dialog .photo-stage{padding:0 38px}.photo-dialog .photo-arrow{width:36px;height:48px;padding:4px}.photo-dialog .photo-arrow svg{width:24px;height:24px}}
+@media(max-width:600px){.photo-dialog .photo-arrow{width:36px;height:48px;padding:4px}.photo-dialog .photo-arrow svg{width:24px;height:24px}}
 /* Quieter surfaces: hierarchy through spacing and selected fills, not boxes. */
 
 
@@ -158,4 +158,40 @@ html.lenis { scroll-behavior:auto !important; }
   .venue-numbers dd { font-size:clamp(30px,9.5vw,44px); }
   .venue-numbers dd span { font-size:clamp(15px,4.3vw,20px); }
   .venue-numbers dt { font-size:clamp(14px,3.8vw,17px); }
+}
+
+/* Полноэкранный просмотр альбомов */
+.photo-dialog[open] {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr) auto;
+  padding:max(4px,env(safe-area-inset-top)) env(safe-area-inset-right) max(4px,env(safe-area-inset-bottom)) env(safe-area-inset-left);
+}
+.photo-dialog-top {grid-column:1/-1;padding:0 20px 4px;gap:12px}
+.photo-dialog-top h2 {font-size:clamp(20px,2vw,28px);margin:0}
+.photo-dialog-top .btn {padding:8px 14px;min-height:44px}
+.photo-dialog .photo-description {display:none}
+.photo-dialog figure {display:contents}
+.photo-dialog .photo-stage {grid-area:2/1/3/-1}
+.photo-dialog figcaption {grid-area:3/1;margin:0;padding:9px 16px;align-self:center;color:var(--bone);font-size:15px}
+.photo-dialog .photo-controls {grid-area:3/2;padding:0 20px;font-variant-numeric:tabular-nums}
+.photo-dialog .photo-arrow {width:48px;height:48px;background:#100e0dc4;border-radius:50%}
+.photo-dialog .photo-arrow:hover {background:#322d29}
+.photo-dialog .photo-arrow-prev {left:12px}
+.photo-dialog .photo-arrow-next {right:12px}
+@media(max-width:700px) {
+  .photo-dialog-top {padding-inline:12px}
+  .photo-dialog figcaption {font-size:14px;padding:8px 12px}
+  .photo-dialog .photo-controls {padding:0 12px}
+  .photo-dialog .photo-arrow {width:44px;height:44px;top:auto;bottom:6px;transform:none}
+  .photo-dialog .photo-arrow-prev {left:8px}
+  .photo-dialog .photo-arrow-next {right:8px}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .photo-dialog[open] {padding:0;grid-template-rows:0 minmax(0,1fr) 0}
+  .photo-dialog-top h2,.photo-dialog figcaption {display:none}
+  .photo-dialog-top form,.photo-dialog .photo-controls {position:absolute;z-index:2;right:6px;background:#100e0dd9;border-radius:8px}
+  .photo-dialog-top form {top:5px}
+  .photo-dialog .photo-controls {grid-area:auto;bottom:5px}
+  .photo-dialog .photo-arrow {top:50%;bottom:auto;transform:translateY(-50%)}
 }
