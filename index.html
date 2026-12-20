@@ -73,7 +73,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="hero-photo.css?v=1"><link rel="stylesheet" href="formats-refresh.css?v=20261130-photo2"></head>
+<link rel="stylesheet" href="hero-photo.css?v=1"><link rel="stylesheet" href="formats-refresh.css?v=20261130-photo2"><link rel="stylesheet" href="plans.css?v=1"></head>
 <body class="clean-surfaces">
 
 <header class="bar">
@@ -279,9 +279,17 @@
   </div>
 </footer>
 
-<dialog class="plan-dialog" aria-label="Схема пространства">
-  <form method="dialog"><button class="btn" type="submit">Закрыть</button></form>
-  <img src="shared/img/plan-iso.webp" width="1220" height="1031" alt="Объёмная схема здания Фрезер">
+<dialog class="plan-dialog" aria-labelledby="plan-title">
+  <header><h2 id="plan-title">Схема площадки</h2><form method="dialog"><button autofocus>Закрыть</button></form></header>
+  <div class="plan-choices" role="group" aria-label="Выберите схему">
+    <button data-file="first.png" aria-pressed="true" data-info="Велком-зона · 1, 4|Основной зал · 6|Сцена · 7|Кухня · 9, 10|Вход · 16">1 этаж</button>
+    <button data-file="second.png" aria-pressed="false" data-info="Зал · 1|Технические помещения · 2-6|Лестницы · 7, 8">2 этаж</button>
+    <button data-file="banquet.jpg" aria-pressed="false" data-info="Пример расстановки круглых столов в основном зале.">Банкет</button>
+    <button data-file="banquet-3d.jpg" aria-pressed="false" data-info="Объёмный вид зала с банкетной рассадкой.">Банкет 3D</button>
+  </div>
+  <div class="drawing-viewport" tabindex="0" role="region" aria-label="Просмотр схемы"><img draggable="false" alt=""></div>
+  <div class="plan-key" aria-live="polite"></div>
+  <div class="plan-tools"><button aria-label="Уменьшить" data-step="-1">−</button><button data-step="0">Целиком</button><button aria-label="Увеличить" data-step="1">+</button><a href="shared/plans/frezer.pdf" download="Фрезер - планы этажей.pdf">Скачать PDF</a></div>
 </dialog>
 <dialog class="photo-dialog" aria-labelledby="photo-title"><div class="photo-dialog-top"><h2 id="photo-title"></h2><form method="dialog"><button class="btn" type="submit" aria-label="Закрыть фотографии">Закрыть</button></form></div><p class="photo-description"></p><figure><div class="photo-stage"><button class="photo-arrow photo-arrow-prev" type="button" data-photo-prev aria-label="Предыдущая фотография"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><img alt=""><button class="photo-arrow photo-arrow-next" type="button" data-photo-next aria-label="Следующая фотография"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div><figcaption></figcaption></figure><div class="photo-controls"><span data-photo-count role="status" aria-live="polite"></span></div></dialog>
 <script src="shared/vendor/gsap-3.15.0.min.js"></script>
@@ -291,5 +299,5 @@
 <script src="script.js?v=20261112-1"></script>
 <script src="updates.js?v=venue10"></script>
 <script src="footer-variants.js?v=1"></script>
-</body>
+<script src="plans.js?v=1"></script></body>
 </html>
