@@ -11,13 +11,7 @@
 .venue-overview { background:var(--coal); }
 .venue-overview .chapter-head { display:flex; justify-content:space-between; align-items:end; gap:32px; }
 .venue-overview .lead { max-width:42ch; }
-.venue-numbers { margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-.venue-numbers > div { border:1px solid #e2d3af38; border-radius:10px; padding:22px 24px; display:flex; flex-direction:column-reverse; gap:10px; justify-content:end; }
-.venue-numbers > div:nth-child(-n+4) { border-color:#ac625c; background:#6e1c1d1c; }
-@media(min-width:861px) { .venue-numbers > div:nth-last-child(-n+2) { grid-column:span 2; } }
-.venue-numbers dt { font-size:17px; color:var(--dim); }
-.venue-numbers dd { margin:0; font-size:clamp(32px,3.6vw,52px); line-height:1.1; font-weight:400; font-variant-numeric:tabular-nums; }
-.venue-numbers dd span { font-size:18px; margin-left:8px; color:var(--sand); }
+
 .venue-features { list-style:none; padding:22px 0 0; margin:24px 0 0; display:flex; gap:20px 40px; flex-wrap:wrap; border-top:1px solid var(--line); font-size:18px; }
 .spaces-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
 .space-card { text-align:left; padding:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--coal); color:var(--bone); font:inherit; cursor:pointer; }
@@ -59,9 +53,9 @@
 .photo-dialog figcaption { margin:12px 0; font-size:16px; color:var(--dim); }
 .photo-controls { display:flex; justify-content:space-between; align-items:center; gap:16px; }
 @media(min-width:861px) and (max-width:1250px) { .bar { gap:16px; } .bar nav { gap:16px; } .bar > .btn { padding:12px 16px; } .sound { display:none!important; } }
-@media(max-width:860px) { .venue-overview .chapter-head { display:block; } .venue-overview .lead { margin-top:22px; } .venue-numbers { grid-template-columns:repeat(3,minmax(0,1fr)); } .event-story { gap:24px; } .gallery-grid > button { grid-column:span 3; } }
+@media(max-width:860px) { .venue-overview .chapter-head { display:block; } .venue-overview .lead { margin-top:22px; }  .event-story { gap:24px; } .gallery-grid > button { grid-column:span 3; } }
 @media(max-width:600px) {
- .venue-numbers { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .venue-numbers > div { padding:18px 16px; } .venue-numbers dt { font-size:15px; } .venue-numbers dd span { font-size:16px; }
+
  .venue-features { display:grid; gap:10px; font-size:16px; }
  .spaces-grid { grid-template-columns:1fr; gap:20px; } .space-card > img, .space-card:first-child > img { height:240px; } .zone-schematic { height:230px; } .space-copy { padding:20px; } .space-title { font-size:28px; } .space-title > span { font-size:19px; }
  .event-story { grid-template-columns:minmax(0,1fr); margin-top:40px; padding-top:30px; } .event-copy h3 br { display:none; } .event-copy p { margin:16px 0; }
@@ -80,9 +74,7 @@
 @media(max-width:600px) { .gallery-grid { grid-template-columns:1fr; } .event-previews { gap:12px; } .event-previews .photo-trigger { aspect-ratio:1.2; } }
 
 .event-story > * { min-width:0; }
-.venue-numbers > div { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; align-content:start; justify-content:stretch; }
-.venue-numbers dd { grid-row:1; }
-.venue-numbers dt { grid-row:2; }
+
 /* Align actual text boxes, including the native disclosure and sound control. */
 .bar nav { align-items:center; }
 .bar nav > a, .bar .about-nav summary { display:flex; align-items:center; min-height:48px; padding:0; line-height:20px; white-space:nowrap; }
@@ -108,8 +100,8 @@ html.lenis { scroll-behavior:auto !important; }
 .photo-dialog .photo-controls{justify-content:center;min-height:32px}
 @media(max-width:600px){.photo-dialog .photo-stage{padding:0 38px}.photo-dialog .photo-arrow{width:36px;height:48px;padding:4px}.photo-dialog .photo-arrow svg{width:24px;height:24px}}
 /* Quieter surfaces: hierarchy through spacing and selected fills, not boxes. */
-.clean-surfaces .venue-numbers{gap:32px 40px}
-.clean-surfaces .venue-numbers>div,.clean-surfaces .venue-numbers>div:nth-child(-n+4){border:0;background:none;border-radius:0;padding:12px 0}
+
+
 .clean-surfaces .space-card{border:0;background:none;border-radius:0}
 .clean-surfaces .space-copy{padding:22px 0}
 .clean-surfaces .space-card:hover .space-action{color:var(--paper)}
@@ -131,4 +123,39 @@ html.lenis { scroll-behavior:auto !important; }
 .clean-surfaces .step-fields input{border:0;border-bottom:1px solid #e2d3af55;border-radius:0;background:transparent;padding:13px 0}
 .clean-surfaces .step-fields input.err{border-bottom-color:#ffaaa4}
 .clean-surfaces .form-done textarea{border-color:transparent;background:#ffffff06}
-@media(max-width:600px){.clean-surfaces .venue-numbers{gap:24px}.clean-surfaces .space-copy{padding:20px 0}.clean-surfaces .facts-list{gap:18px}}
+@media(max-width:600px){.clean-surfaces .space-copy{padding:20px 0}.clean-surfaces .facts-list{gap:18px}}
+
+/* Площади и оснащение */
+.venue-overview.chapter { background:#100f0f; padding-block:clamp(38px,4.5vw,76px); }
+.venue-numbers {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(12px,1.15vw,20px); margin:0;
+}
+.venue-numbers > div {
+  padding:clamp(18px,1.65vw,28px);
+  display:grid; grid-template-rows:auto 1fr; gap:12px;
+  background:radial-gradient(ellipse at 100% 0%,#77373445,transparent 65%),#1c1919;
+  border:1px solid #e3c9b339; border-radius:20px;
+}
+.venue-numbers dd {
+  grid-row:1; margin:0; color:#fff5e1; font-weight:700;
+  font-size:clamp(42px,4.1vw,68px); line-height:1;
+  letter-spacing:-.035em; white-space:nowrap; font-variant-numeric:lining-nums;
+}
+.venue-numbers dd span {
+  margin-left:.25em; font-size:clamp(19px,1.65vw,27px);
+  color:#ff9480; letter-spacing:-.02em; font-weight:600;
+}
+.venue-numbers dt { color:#e1d7ca; font-size:clamp(16px,1.2vw,19px); line-height:1.28; }
+@media(max-width:1100px) {
+  .venue-numbers { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .venue-numbers > div { grid-column:span 2; }
+  .venue-numbers > div:nth-child(-n+4) { grid-column:span 3; }
+}
+@media(max-width:700px) {
+  .venue-numbers { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .venue-numbers > div:nth-child(n) { grid-column:auto; padding:clamp(11px,3.8vw,20px); border-radius:15px; gap:9px; }
+  .venue-numbers dd { font-size:clamp(30px,9.5vw,44px); }
+  .venue-numbers dd span { font-size:clamp(15px,4.3vw,20px); }
+  .venue-numbers dt { font-size:clamp(14px,3.8vw,17px); }
+}
