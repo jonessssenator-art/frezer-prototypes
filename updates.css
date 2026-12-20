@@ -14,7 +14,7 @@
 .venue-numbers { margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
 .venue-numbers > div { border:1px solid #e2d3af38; border-radius:10px; padding:22px 24px; display:flex; flex-direction:column-reverse; gap:10px; justify-content:end; }
 .venue-numbers > div:nth-child(-n+4) { border-color:#ac625c; background:#6e1c1d1c; }
-.venue-numbers > div:last-child { grid-column:span 2; }
+@media(min-width:861px) { .venue-numbers > div:nth-last-child(-n+2) { grid-column:span 2; } }
 .venue-numbers dt { font-size:17px; color:var(--dim); }
 .venue-numbers dd { margin:0; font-size:clamp(32px,3.6vw,52px); line-height:1.1; font-weight:400; font-variant-numeric:tabular-nums; }
 .venue-numbers dd span { font-size:18px; margin-left:8px; color:var(--sand); }
